@@ -1,0 +1,4 @@
+# Railway/Nixpacks: Next.js 16 requires Node >= 20.9. Without this the builder
+# defaults to Node 18 and `next build` fails.
+[phases.setup]
+nixPkgs = ["nodejs_20"]
