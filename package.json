@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/start.mjs",
     "lint": "eslint",
     "migrate": "tsx scripts/migrate.ts",
     "migrate:test": "tsx scripts/migrate.ts --test",
@@ -14,7 +14,9 @@
     "dev:all": "concurrently -n web,worker -c cyan,magenta \"npm run dev\" \"npm run worker\"",
     "dev:webpack": "next dev --webpack",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "start:web": "next start",
+    "worker:prod": "tsx src/worker/index.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -30,6 +32,7 @@
     "shadcn": "^4.18.0",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.6.0",
+    "tsx": "^4.23.12",
     "tw-animate-css": "^1.4.0",
     "ulid": "^3.0.2",
     "zod": "^4.4.3"
@@ -45,7 +48,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
     "tailwindcss": "^4",
-    "tsx": "^4.23.12",
     "typescript": "^5",
     "vitest": "^4.1.11"
   }

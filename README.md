@@ -55,6 +55,19 @@ top-right:
 
 No password. The session is a signed cookie so the role cannot be edited by hand.
 
+### Deploying (single service)
+
+Locally the app is two processes — the web server and the worker (`npm run dev:all`). For a
+one-service host (e.g. a free tier that won't allow a separate worker), `npm start` runs
+both in one container: it migrates, then launches `next start` and the worker side by side
+(`scripts/start.mjs`). If either exits, the process exits so the platform restarts a clean
+pair.
+
+Set two variables on the service — `DATABASE_URL` and `SESSION_SECRET` — then seed once from
+the host's shell with `npm run seed`. Under real load these should be split back into two
+services (web and worker) so they scale and restart independently; combining them is a
+free-tier accommodation, not the target architecture.
+
 ### Other commands
 
 ```bash
